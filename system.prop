@@ -11,3 +11,7 @@ persist.dbg.wfc_avail_ovr=1
 
 # Zygote
 zygote.critical_window.minute=10
+
+# Bringup debugging (revert once ROM boots cleanly)
+persist.sys.usb.config=adb
+ro.adb.secure=0
