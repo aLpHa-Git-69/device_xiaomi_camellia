@@ -1,5 +1,9 @@
-<compatibility-matrix version="4.0" type="device">
-    <hal format="hidl" optional="false">
+<compatibility-matrix version="8.0" type="device">
+    <hal format="aidl" optional="true">
+        <name>android.frameworks.sensorservice</name>
+        <version>1</version>
+    </hal>
+    <hal format="hidl" optional="true">
         <name>android.frameworks.sensorservice</name>
         <version>1.0</version>
     </hal>
@@ -19,7 +23,7 @@
         <name>android.hidl.token</name>
         <version>1.0</version>
     </hal>
-    <hal format="hidl" optional="false">
+    <hal format="hidl" optional="true">
         <name>android.system.wifi.keystore</name>
         <version>1.0</version>
     </hal>
