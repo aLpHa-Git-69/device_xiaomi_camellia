@@ -99,7 +99,7 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/libwvhidl.so',
         'vendor/lib64/mediadrm/libwvdrmengine.so',
     ): blob_fixup()
-        .replace_needed('libprotobuf-cpp-lite-3.9.1.so', 'libprotobuf-cpp-full-v29.so')
+        .replace_needed('libprotobuf-cpp-lite-3.9.1.so', 'libprotobuf-cpp-full-3.9.1.so')
         .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so'),
 
     'vendor/lib64/libgoodixhwfingerprint.so': blob_fixup()
