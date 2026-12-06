@@ -58,6 +58,9 @@ BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 
 BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2 firmware_class.path=/vendor/firmware
 
+TARGET_KERNEL_SOURCE := kernel/xiaomi/camellia
+TARGET_KERNEL_CONFIG := gki_defconfig
+TARGET_FORCE_PREBUILT_KERNEL := true
 TARGET_PREBUILT_KERNEL := $(KERNEL_PATH)/$(BOARD_KERNEL_IMAGE_NAME)
 ifneq ($(wildcard $(KERNEL_PATH)/kernel-uapi-headers.tar.gz),)
 TARGET_PREBUILT_KERNEL_HEADERS := $(KERNEL_PATH)/kernel-uapi-headers.tar.gz
