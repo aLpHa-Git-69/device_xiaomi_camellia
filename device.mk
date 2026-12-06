@@ -154,6 +154,7 @@ PRODUCT_COPY_FILES += $(foreach device,camellian camellianp, \
 
 # Partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 
 # Permissions
 PRODUCT_COPY_FILES += \
