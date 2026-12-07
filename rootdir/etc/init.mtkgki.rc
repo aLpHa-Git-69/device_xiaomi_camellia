@@ -9,3 +9,6 @@ on early-init
     setprop vendor.all.modules.ready 0
     write /proc/bootprof "modprobe: Load_Module_START"
     start insmod_sh
+
+on late-fs
+    wait_for_prop vendor.all.modules.ready 1

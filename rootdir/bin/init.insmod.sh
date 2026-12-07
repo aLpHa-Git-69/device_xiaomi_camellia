@@ -1,4 +1,5 @@
 #!/vendor/bin/sh
+export PATH="/vendor/bin:/system/bin:$PATH"
 
 ########################################################
 ### init.insmod.cfg format:                          ###
@@ -55,7 +56,9 @@ if [ -f "$cfg_file" ]; then
                 load_arg="$(cat ${modules_dir}/modules.load)"
                 ;;
             esac
+            echo "init.insmod.sh: modprobe -d ${modules_dir}" > /dev/kmsg
             modprobe -a -d "${modules_dir}" ${load_arg}
+            echo "init.insmod.sh: modprobe ${modules_dir} rc=$?" > /dev/kmsg
           done
         done
         ;;
