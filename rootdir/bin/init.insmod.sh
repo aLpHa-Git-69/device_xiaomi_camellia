@@ -61,6 +61,18 @@ if [ -f "$cfg_file" ]; then
             echo "init.insmod.sh: modprobe ${modules_dir} rc=$?" > /dev/kmsg
           done
         done
+        # Ensure mtk_mm & mtk_mm-uncached DMA-BUF heap devnodes exist (minors 2 & 3)
+        if [ ! -e /dev/dma_heap/mtk_mm ] && [ -r /sys/class/dma_heap/system/dev ]; then
+          IFS=: read -r dma_major _ < /sys/class/dma_heap/system/dev
+          if [ -n "$dma_major" ]; then
+            mkdir -p /dev/dma_heap
+            [ -e /dev/dma_heap/mtk_mm ] || mknod /dev/dma_heap/mtk_mm c "$dma_major" 2
+            [ -e /dev/dma_heap/mtk_mm-uncached ] || mknod /dev/dma_heap/mtk_mm-uncached c "$dma_major" 3
+            chmod 0444 /dev/dma_heap/mtk_mm /dev/dma_heap/mtk_mm-uncached
+            chown system:system /dev/dma_heap/mtk_mm /dev/dma_heap/mtk_mm-uncached
+            echo "init.insmod.sh: created /dev/dma_heap/mtk_mm{,-uncached} (major=$dma_major)" > /dev/kmsg
+          fi
+        fi
         ;;
     esac
   done < "$cfg_file"
