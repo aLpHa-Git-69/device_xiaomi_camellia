@@ -56,7 +56,7 @@ BOARD_BOOT_HEADER_VERSION := 2
 BOARD_KERNEL_IMAGE_NAME := Image.gz
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 
-BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2 androidboot.selinux=permissive firmware_class.path=/vendor/firmware log_buf_len=16M
+BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2 androidboot.selinux=permissive firmware_class.path=/vendor/firmware
 
 TARGET_KERNEL_SOURCE := kernel/xiaomi/camellia
 TARGET_KERNEL_CONFIG := gki_defconfig

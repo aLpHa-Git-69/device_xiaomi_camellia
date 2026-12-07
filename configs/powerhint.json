@@ -16,21 +16,10 @@
       "Name": "CPUBigClusterMinFreq",
       "Path": "/sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq",
       "Values": [
-        "850000",
+        "725000",
         "1129000",
         "1903000",
-        "2200000"
-      ],
-      "DefaultIndex": 0,
-      "ResetOnInit": true
-    },
-    {
-      "Name": "DRAMMinFreq",
-      "Path": "/sys/class/devfreq/mtk-dvfsrc-devfreq/userspace/set_freq",
-      "Values": [
-        "0",
-        "2133000000",
-        "4266000000"
+        "2203000"
       ],
       "DefaultIndex": 0,
       "ResetOnInit": true
@@ -135,13 +124,7 @@
       "PowerHint": "LAUNCH",
       "Node": "CPUBigClusterMinFreq",
       "Duration": 2000,
-      "Value": "2200000"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "DRAMMinFreq",
-      "Duration": 2000,
-      "Value": "4266000000"
+      "Value": "2203000"
     },
     {
       "PowerHint": "LAUNCH",

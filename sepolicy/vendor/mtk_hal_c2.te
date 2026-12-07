@@ -1,0 +1,2 @@
+# Allow Codec2 HAL to read custom_version_prop
+get_prop(mtk_hal_c2, custom_version_prop)
