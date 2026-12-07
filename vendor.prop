@@ -1,6 +1,7 @@
 # Audio
 aaudio.mmap_exclusive_policy=2
 aaudio.mmap_policy=2
+persist.vendor.audio.tuning.def_path=/vendor/etc/audio_param/
 ro.config.vc_call_vol_steps=11
 ro.vendor.mtk_audio_tuning_tool_ver=V2.2
 vendor.audio.pa=default

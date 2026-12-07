@@ -223,6 +223,7 @@ $(call inherit-product, hardware/mediatek/frameworks/mediatek-frameworks.mk)
 
 # Rootdir & DLKM module loader
 PRODUCT_PACKAGES += \
+    audio_param_ce_symlink \
     fstab.mt6833 \
     fstab.mt6833.ramdisk \
     init.cgroup.rc \

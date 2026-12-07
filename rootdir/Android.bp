@@ -106,3 +106,10 @@ prebuilt_etc {
     src: "etc/ueventd.mtk.rc",
     vendor: true,
 }
+
+install_symlink {
+    name: "audio_param_ce_symlink",
+    vendor: true,
+    installed_location: "etc/audio_param_ce",
+    symlink_target: "audio_param",
+}
