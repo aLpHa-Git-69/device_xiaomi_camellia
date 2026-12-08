@@ -6,3 +6,20 @@
 
 soong_namespace {
 }
+
+cc_library_shared {
+    name: "libshim_sensors_v1",
+    vendor: true,
+    whole_static_libs: [
+        "android.hardware.sensors@1.0-convert",
+    ],
+    shared_libs: [
+        "android.hardware.sensors@1.0",
+        "libbase",
+        "libcutils",
+        "libhardware",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+    ],
+}
