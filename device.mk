@@ -223,9 +223,6 @@ PRODUCT_COPY_FILES += \
 # Properties
 include $(LOCAL_PATH)/vendor_logtag.mk
 
-# Radio / IMS (MediaTek framework + AIDL v3 RIL)
-$(call inherit-product, hardware/mediatek/frameworks/mediatek-frameworks.mk)
-
 # Rootdir & DLKM module loader
 PRODUCT_PACKAGES += \
     audio_param_ce_symlink \
