@@ -11,13 +11,15 @@ cc_binary {
     srcs: [
         "AllocatorBridge.cpp",
     ],
+    static_libs: [
+        "libaidlcommonsupport",
+    ],
     shared_libs: [
         "android.hardware.graphics.allocator-V2-ndk",
         "android.hardware.graphics.allocator@4.0",
         "android.hardware.graphics.common-V6-ndk",
         "android.hardware.graphics.common@1.2",
         "android.hardware.graphics.mapper@4.0",
-        "libaidlcommonsupport",
         "libbase",
         "libbinder_ndk",
         "libcutils",
