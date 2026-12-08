@@ -1,0 +1,55 @@
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_binary {
+    name: "android.hardware.graphics.allocator@4.0-service.bridge",
+    relative_install_path: "hw",
+    vendor: true,
+    init_rc: ["android.hardware.graphics.allocator@4.0-service.bridge.rc"],
+    vintf_fragments: ["android.hardware.graphics.allocator@4.0-service.bridge.xml"],
+    srcs: [
+        "AllocatorBridge.cpp",
+    ],
+    shared_libs: [
+        "android.hardware.graphics.allocator-V2-ndk",
+        "android.hardware.graphics.allocator@4.0",
+        "android.hardware.graphics.common-V6-ndk",
+        "android.hardware.graphics.common@1.2",
+        "android.hardware.graphics.mapper@4.0",
+        "libaidlcommonsupport",
+        "libbase",
+        "libbinder_ndk",
+        "libcutils",
+        "libgralloctypes",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+    ],
+}
+
+cc_library_shared {
+    name: "android.hardware.graphics.mapper@4.0-impl",
+    relative_install_path: "hw",
+    vendor: true,
+    srcs: [
+        "MapperBridge.cpp",
+    ],
+    header_libs: [
+        "libimapper_stablec",
+        "libnativewindow_headers",
+    ],
+    shared_libs: [
+        "android.hardware.graphics.allocator-V2-ndk",
+        "android.hardware.graphics.common-V6-ndk",
+        "android.hardware.graphics.common@1.2",
+        "android.hardware.graphics.mapper@4.0",
+        "libbase",
+        "libbinder_ndk",
+        "libcutils",
+        "libgralloctypes",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+    ],
+}
