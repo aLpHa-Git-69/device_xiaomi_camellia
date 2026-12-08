@@ -79,8 +79,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/task_profiles.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json
 
-# Display (HWC 3.3 AIDL, Allocator V2 AIDL, Mapper 5.0, PQ AIDL v7 supplied by vendor)
+# Display (HWC 3.3 AIDL, Allocator V2 AIDL, Mapper 5.0, PQ AIDL v7 supplied by vendor; Gralloc4 bridge for HIDL camera/Mali)
 PRODUCT_PACKAGES += \
+    android.hardware.graphics.allocator@4.0-service.bridge \
+    android.hardware.graphics.mapper@4.0-impl \
     android.hardware.memtrack-service.mediatek \
     vndservicemanager
 
@@ -261,7 +263,6 @@ PRODUCT_PACKAGES += \
 # Sensors
 PRODUCT_PACKAGES += \
     android.hardware.sensors-service.xiaomi-multihal \
-    android.hardware.sensors@2.0-subhal-impl-1.0 \
     libshim_sensors_v1
 
 PRODUCT_COPY_FILES += \

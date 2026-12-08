@@ -1,0 +1,8 @@
+service vendor.gralloc-4-0-bridge /vendor/bin/hw/android.hardware.graphics.allocator@4.0-service.bridge
+    class hal animation
+    interface android.hardware.graphics.allocator@4.0::IAllocator default
+    user system
+    group graphics drmrpc
+    capabilities SYS_NICE
+    onrestart restart surfaceflinger
+    task_profiles ServiceCapacityLow
