@@ -83,7 +83,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     android.hardware.graphics.allocator@4.0-service.bridge \
     android.hardware.graphics.mapper@4.0-impl \
-    android.hardware.memtrack-service.mediatek \
+    android.hardware.memtrack-service.mediatek-mali \
     vndservicemanager
 
 PRODUCT_COPY_FILES += \
