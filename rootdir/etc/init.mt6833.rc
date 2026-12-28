@@ -333,6 +333,7 @@ on boot
     chmod 0664 /sys/class/leds/lcd-backlight/brightness_clone
     chown system system /sys/class/leds/lcd-backlight/brightness_clone
     chown system system /sys/class/leds/lcd-backlight/trigger
+    write /sys/class/leds/lcd-backlight/brightness 1000
 
     chmod 0664 /sys/devices/platform/flashlights_mt6360/mt6360_FLASH
     chown system system /sys/devices/platform/flashlights_mt6360/mt6360_FLASH
