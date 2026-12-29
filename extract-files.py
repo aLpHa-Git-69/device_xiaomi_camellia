@@ -61,6 +61,53 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/libmtkcam_hwnode.so': blob_fixup()
         .replace_needed('android.hardware.camera.common-V2-ndk.so', 'android.hardware.camera.common-V1-ndk.so'),
 
+    # Android 16 libutils Thread::run() incStrongRequireStrong() compat for stock A12 camera HAL
+    (
+        'vendor/bin/hw/camerahalserver',
+        'vendor/lib64/libmtkcam_device3_app.so',
+    ): blob_fixup()
+        .replace_needed('libutils.so', 'libutils-v32.so'),
+
+    # Clamp negative default offset (-1) in DummyImageBufferHeap::getStartOffetInBytes() to 0
+    'vendor/lib64/libmtkcam_imgbuf.so': blob_fixup()
+        .sig_replace(
+            '00 e8 41 b9 20 01 f8 37',
+            '00 e8 41 b9 00 7c a0 0a',
+        ),
+
+    # Keep A15 DpIspStream strictly within stock A12 sizeof(DpIspStream) == 0x15ab0
+    # (prevents overflow in by-value MDPWrapper/VendorMDPNode and S_FOVA_Plugin;
+    #  DpIspStream is camera-only and never used by SurfaceFlinger/HWC/Codec2)
+    'vendor/lib64/libdpframework.so': blob_fixup()
+        .sig_replace(
+            '16 e1 2a 91 df 02 00 39 00 05 80 52 03 27 05 94 e1 03 1f aa f5 03 00 aa 08 27 05 94 68 02 40 b9 d5 fe 00 a9',
+            '16 e1 2a 91 68 02 40 b9 1f 2d 00 71 41 00 00 54 df 02 00 39 1f 20 03 d5 1f 20 03 d5 1f 20 03 d5 1f 20 03 d5',
+        )
+        .sig_replace(
+            'd4 06 40 f9 bf 02 00 f9 b4 00 00 b4 e0 03 14 aa 17 24 05 94 e0 03 14 aa d1 23 05 94 74 1a 40 f9 df 06 00 f9',
+            'f4 03 1f aa bf 02 00 f9 b4 00 00 b4 e0 03 14 aa 17 24 05 94 e0 03 14 aa d1 23 05 94 74 1a 40 f9 1f 20 03 d5',
+        )
+        .sig_replace(
+            'c0 0b 00 37 80 02 40 f9 d0 f9 04 94',
+            'c0 0b 00 37 10 00 00 14 d0 f9 04 94',
+        )
+        .sig_replace(
+            '00 e4 00 6f 80 2a 56 f9 a0 02 03 ad',
+            '00 e4 00 6f 1f 20 03 d5 a0 02 03 ad',
+        )
+        .sig_replace(
+            'e0 4f 80 3d d5 05 05 94 89 5a 6c b9',
+            'e0 4f 80 3d 14 00 00 14 89 5a 6c b9',
+        )
+        .sig_replace(
+            'b3 02 05 94 80 2a 56 f9 ad 02 05 94',
+            'b3 02 05 94 11 00 00 14 ad 02 05 94',
+        )
+        .sig_replace(
+            '5c 00 05 94 80 2a 56 f9 62 00 05 94',
+            '5c 00 05 94 11 00 00 14 62 00 05 94',
+        ),
+
     # libtinyxml2 ABI bump (v34 compat)
     (
         'vendor/lib64/hw/audio.primary.mt6833.so',
